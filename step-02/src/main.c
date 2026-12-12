@@ -20,12 +20,23 @@ static void create_hello_screen(void)
 {
 	lv_obj_t *screen = lv_screen_active();
 
-	/* TODO 2.3 (done): a white label with my name, in the middle of the screen. */
+	/* TODO 2.3 (done): a label with my name, a little above the middle of the screen. */
 	lv_obj_t *label = lv_label_create(screen);
 
 	lv_label_set_text_fmt(label, "Hello, %s!", CONFIG_HACKTOR_OWNER);
-	lv_obj_set_style_text_color(label, lv_color_white(), 0);
-	lv_obj_center(label);
+	/* Bonus: orange, in the 32 px font (CONFIG_LV_FONT_MONTSERRAT_32 in prj.conf). */
+	lv_obj_set_style_text_color(label, lv_palette_main(LV_PALETTE_ORANGE), 0);
+	lv_obj_set_style_text_font(label, &lv_font_montserrat_32, 0);
+	/* Centred, then moved 20 px up to make room for the second label. */
+	lv_obj_align(label, LV_ALIGN_CENTER, 0, -20);
+
+	/* Bonus: a second label of my own, light blue, 24 px, 26 px below the middle. */
+	lv_obj_t *subtitle = lv_label_create(screen);
+
+	lv_label_set_text(subtitle, "Zephyr + LVGL");
+	lv_obj_set_style_text_color(subtitle, lv_color_hex(0x5AC8FA), 0);
+	lv_obj_set_style_text_font(subtitle, &lv_font_montserrat_24, 0);
+	lv_obj_align(subtitle, LV_ALIGN_CENTER, 0, 26);
 }
 
 int main(void)

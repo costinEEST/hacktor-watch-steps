@@ -1,0 +1,68 @@
+# command: west flash -d ~/zephyrproject/build-step-02 --esp-device /dev/cu.usbmodem14201
+# folder:  ~/zephyrproject
+# step:    step-02-dirty
+# started: 2026-12-12 12:17:39
+
+-- west flash: rebuilding
+ninja: no work to do.
+-- west flash: using runner esp32
+-- runners.esp32: reset after flashing requested
+-- runners.esp32: Flashing esp32 chip on /dev/cu.usbmodem14201 (921600bps)
+esptool v5.7.0
+Serial port /dev/cu.usbmodem14201:
+Connecting...
+Detecting chip type... ESP32-S3
+Connected to ESP32-S3 on /dev/cu.usbmodem14201:
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded Flash 8MB (GD)
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+MAC:                <mac>
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 921600...
+Changed.
+
+Configuring flash size...
+Flash parameters set to 0x033f.
+Flash will be erased from 0x00000000 to 0x00079fff...
+Writing at 0x00004000 ╸                                3.3% 16.00kB/487.55kB [0s] 
+Writing at 0x00008000 ━╸                               6.6% 32.00kB/487.55kB [0s] 
+Writing at 0x0000c000 ━━╸                              9.8% 48.00kB/487.55kB [0s] 
+Writing at 0x00010000 ━━━╸                            13.1% 64.00kB/487.55kB [0s] 
+Writing at 0x00014000 ━━━━╸                           16.4% 80.00kB/487.55kB [0s] 
+Writing at 0x00018000 ━━━━━╸                          19.7% 96.00kB/487.55kB [0s] 
+Writing at 0x0001c000 ━━━━━━╸                         23.0% 112.00kB/487.55kB [0s] 
+Writing at 0x00020000 ━━━━━━━╸                        26.3% 128.00kB/487.55kB [0s] 
+Writing at 0x00024000 ━━━━━━━━╸                       29.5% 144.00kB/487.55kB [0s] 
+Writing at 0x00028000 ━━━━━━━━━╸                      32.8% 160.00kB/487.55kB [0s] 
+Writing at 0x0002c000 ━━━━━━━━━━╸                     36.1% 176.00kB/487.55kB [0s] 
+Writing at 0x00030000 ━━━━━━━━━━━╸                    39.4% 192.00kB/487.55kB [1s] 
+Writing at 0x00034000 ━━━━━━━━━━━━╸                   42.7% 208.00kB/487.55kB [1s] 
+Writing at 0x00038000 ━━━━━━━━━━━━━╸                  45.9% 224.00kB/487.55kB [1s] 
+Writing at 0x0003c000 ━━━━━━━━━━━━━━╸                 49.2% 240.00kB/487.55kB [1s] 
+Writing at 0x00040000 ━━━━━━━━━━━━━━━╸                52.5% 256.00kB/487.55kB [1s] 
+Writing at 0x00044000 ━━━━━━━━━━━━━━━━╸               55.8% 272.00kB/487.55kB [1s] 
+Writing at 0x00048000 ━━━━━━━━━━━━━━━━━╸              59.1% 288.00kB/487.55kB [1s] 
+Writing at 0x0004c000 ━━━━━━━━━━━━━━━━━━╸             62.4% 304.00kB/487.55kB [1s] 
+Writing at 0x00050000 ━━━━━━━━━━━━━━━━━━━╸            65.6% 320.00kB/487.55kB [1s] 
+Writing at 0x00054000 ━━━━━━━━━━━━━━━━━━━━╸           68.9% 336.00kB/487.55kB [1s] 
+Writing at 0x00058000 ━━━━━━━━━━━━━━━━━━━━━╸          72.2% 352.00kB/487.55kB [1s] 
+Writing at 0x0005c000 ━━━━━━━━━━━━━━━━━━━━━━╸         75.5% 368.00kB/487.55kB [1s] 
+Writing at 0x00060000 ━━━━━━━━━━━━━━━━━━━━━━━╸        78.8% 384.00kB/487.55kB [2s] 
+Writing at 0x00064000 ━━━━━━━━━━━━━━━━━━━━━━━━╸       82.0% 400.00kB/487.55kB [2s] 
+Writing at 0x00068000 ━━━━━━━━━━━━━━━━━━━━━━━━━╸      85.3% 416.00kB/487.55kB [2s] 
+Writing at 0x0006c000 ━━━━━━━━━━━━━━━━━━━━━━━━━━╸     88.6% 432.00kB/487.55kB [2s] 
+Writing at 0x00070000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━╸    91.9% 448.00kB/487.55kB [2s] 
+Writing at 0x00074000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸   95.2% 464.00kB/487.55kB [2s] 
+Writing at 0x00078000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸  98.5% 480.00kB/487.55kB [2s] 
+Writing at 0x00079e30 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 487.55kB/487.55kB [2s] 
+Wrote 499248 bytes at 0x00000000 in 2.9 seconds (1397.2 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
+
+# ended:   2026-12-12 12:17:45, exit code 0
