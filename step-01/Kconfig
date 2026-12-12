@@ -1,0 +1,15 @@
+mainmenu "Hacktor Watch workshop firmware"
+
+menu "Hacktor workshop"
+
+config HACKTOR_OWNER
+	string "Your name, as shown on the watch (ASCII only)"
+	default "hacker"
+
+config HACKTOR_STEP
+	int "Workshop step this firmware corresponds to"
+	default 1
+
+endmenu
+
+source "Kconfig.zephyr"

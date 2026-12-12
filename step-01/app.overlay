@@ -1,0 +1,32 @@
+/*
+ * Hacktor Watch 2.0 hardware, described on top of the ESP32-S3 DevKitC board.
+ *
+ *   display   GC9A01 240x240, SPI2: SCK 12, MOSI 11, CS 4, DC 5, RST 3
+ *   backlight GPIO 7
+ *   3V3_2     GPIO 18 switches the rail that feeds display, touch and haptics
+ *   I2C1      SDA 8, SCL 9: touch 0x15, fuel gauge 0x36, haptics 0x5a, IMU 0x6a
+ *   touch     INT 1, RST 2
+ *   IMU       INT1 17, INT2 14
+ *   charger   status on GPIO 21 (low while charging)
+ *   BOOT      GPIO 0 (already defined by the board as button0)
+ */
+
+#include <zephyr/dt-bindings/display/panel.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/pinctrl/esp-pinctrl-common.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-gpio-sigmap.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ {
+	chosen {
+		/* The console and the shell use the USB-C port, not a UART pin. */
+		zephyr,console = &usb_serial;
+		zephyr,shell-uart = &usb_serial;
+	};
+};
+
+&usb_serial {
+	status = "okay";
+};

@@ -1,0 +1,12 @@
+# Personal settings (Wi-Fi password, watch id): each step-NN/local.conf links to
+# hacktor-workshop/local.conf. Never commit it.
+local.conf
+# Raw logs show your watch id, name, Wi-Fi network and IP addresses: publish only
+# the redacted copies that `step.py share-logs N` writes to step-NN/logs-shared/.
+step-*/logs/
+build/
+build-*/
+.trash/
+__pycache__/
+.DS_Store
+.vscode/
