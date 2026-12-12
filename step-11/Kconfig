@@ -1,0 +1,46 @@
+mainmenu "Hacktor Watch workshop firmware"
+
+menu "Hacktor workshop"
+
+config HACKTOR_OWNER
+	string "Your name, as shown on the watch (ASCII only)"
+	default "hacker"
+
+config HACKTOR_STEP
+	int "Workshop step this firmware corresponds to"
+	default 11
+
+config HACKTOR_WATCH_ID
+	string "Watch id: lowercase letters and digits, at most 12"
+	default ""
+	help
+	  Used in MQTT topics and as the MQTT client id, so it has to be unique
+	  in the room. Leave it empty to derive an id from the Wi-Fi MAC address.
+
+config HACKTOR_WIFI_SSID
+	string "Wi-Fi network name"
+	default ""
+	help
+	  Leave empty to keep the radio off.
+
+config HACKTOR_WIFI_PSK
+	string "Wi-Fi password (empty for an open network)"
+	default ""
+
+config HACKTOR_MQTT_BROKER
+	string "MQTT broker: IPv4 address or host name"
+	default ""
+
+config HACKTOR_MQTT_PORT
+	int "MQTT broker TCP port"
+	default 1883
+
+config HACKTOR_SCREENSHOT
+	bool "Shell command 'shot': dump the screen over the console"
+	help
+	  For documentation screenshots, see tools/screenshot.py. Not needed
+	  on a watch you wear.
+
+endmenu
+
+source "Kconfig.zephyr"
