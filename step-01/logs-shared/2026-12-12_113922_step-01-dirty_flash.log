@@ -1,0 +1,46 @@
+# command: west flash -d ~/zephyrproject/build-step-01 --esp-device /dev/cu.usbmodem14201
+# folder:  ~/zephyrproject
+# step:    step-01-dirty
+# started: 2026-12-12 11:39:22
+
+-- west flash: rebuilding
+ninja: no work to do.
+-- west flash: using runner esp32
+-- runners.esp32: reset after flashing requested
+-- runners.esp32: Flashing esp32 chip on /dev/cu.usbmodem14201 (921600bps)
+esptool v5.7.0
+Serial port /dev/cu.usbmodem14201:
+Connecting...
+Detecting chip type... ESP32-S3
+Connected to ESP32-S3 on /dev/cu.usbmodem14201:
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded Flash 8MB (GD)
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+MAC:                <mac>
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 921600...
+Changed.
+
+Configuring flash size...
+Flash parameters set to 0x033f.
+Flash will be erased from 0x00000000 to 0x00023fff...
+Writing at 0x00004000 ━━━                             11.4% 16.00kB/140.17kB [0s] 
+Writing at 0x00008000 ━━━━━━╸                         22.8% 32.00kB/140.17kB [0s] 
+Writing at 0x0000c000 ━━━━━━━━━━                      34.2% 48.00kB/140.17kB [0s] 
+Writing at 0x00010000 ━━━━━━━━━━━━━╸                  45.7% 64.00kB/140.17kB [0s] 
+Writing at 0x00014000 ━━━━━━━━━━━━━━━━━               57.1% 80.00kB/140.17kB [0s] 
+Writing at 0x00018000 ━━━━━━━━━━━━━━━━━━━━╸           68.5% 96.00kB/140.17kB [0s] 
+Writing at 0x0001c000 ━━━━━━━━━━━━━━━━━━━━━━━╸        79.9% 112.00kB/140.17kB [0s] 
+Writing at 0x00020000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━     91.3% 128.00kB/140.17kB [0s] 
+Writing at 0x000230ac ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 140.17kB/140.17kB [0s] 
+Wrote 143532 bytes at 0x00000000 in 0.9 seconds (1308.2 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...
+
+# ended:   2026-12-12 11:39:26, exit code 0

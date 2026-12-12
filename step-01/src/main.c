@@ -21,14 +21,13 @@ int main(void)
 
 /* ---------------------------------------------------------------- shell */
 
-/*
- * TODO 1.1: add a shell command called "hello" that answers with
- * "Hello from <your name>'s watch!".
- *
- * 1. Write the handler:
- *        static int cmd_hello(const struct shell *sh, size_t argc, char **argv)
- *    Print with shell_print(sh, "...", ...) and return 0.
- *    Your name is the string CONFIG_HACKTOR_OWNER.
- * 2. Register it, below the handler:
- *        SHELL_CMD_REGISTER(hello, NULL, "Say hello", cmd_hello);
- */
+/* TODO 1.1 (done): a shell command "hello" that greets with the owner's name. */
+static int cmd_hello(const struct shell *sh, size_t argc, char **argv)
+{
+	ARG_UNUSED(argc);
+	ARG_UNUSED(argv);
+
+	shell_print(sh, "Hello from %s's watch!", CONFIG_HACKTOR_OWNER);
+	return 0;
+}
+SHELL_CMD_REGISTER(hello, NULL, "Say hello", cmd_hello);

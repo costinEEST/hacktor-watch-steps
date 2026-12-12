@@ -1,0 +1,29 @@
+# command: west build -b esp32s3_devkitc/esp32s3/procpu -d ~/zephyrproject/build-step-01 ~/zephyrproject/hacktor-workshop/steps/step-01
+# folder:  ~/zephyrproject
+# step:    step-01-dirty
+# started: 2026-12-12 11:39:06
+
+[1/7] Building C object CMakeFiles/app.dir/src/main.c.obj
+[2/7] Linking C static library app/libapp.a
+[3/7] Linking C executable zephyr/zephyr_pre0.elf; Logical command for additional byproducts on target: zephyr_pre0
+[4/7] Generating linker.cmd
+[5/7] Generating isr_tables.c, isr_tables_vt.ld, isr_tables_swi.ld
+[6/7] Building C object zephyr/CMakeFiles/zephyr_final.dir/isr_tables.c.obj
+[7/7] Linking C executable zephyr/zephyr.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      143532 B    8388352 B      1.71%
+     iram0_0_seg:       44752 B     415492 B     10.77%
+     dram0_0_seg:       61304 B     399108 B     15.36%
+     irom0_0_seg:       42554 B        32 MB      0.13%
+     drom0_0_seg:       77996 B        32 MB      0.23%
+    rtc_iram_seg:          0 GB         8 KB      0.00%
+    rtc_slow_seg:          36 B         8 KB      0.44%
+        IDT_LIST:          0 GB         8 KB      0.00%
+Generating files from ~/zephyrproject/build-step-01/zephyr/zephyr.elf for board: esp32s3_devkitc/esp32s3/procpu
+esptool v5.7.0
+Creating ESP32-S3 image...
+Image has only RAM segments visible. ROM segments are hidden and SHA256 digest is not appended.
+Merged 21 ELF sections.
+Successfully created ESP32-S3 image.
+
+# ended:   2026-12-12 11:39:11, exit code 0
