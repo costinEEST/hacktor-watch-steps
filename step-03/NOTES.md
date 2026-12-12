@@ -1,49 +1,52 @@
-# Step 2: my notes
+# Step 3: my notes
 
 The official `README.md` in this folder describes the workshop firmware; this file describes what I changed in
-step 2. Every command and its full output is in the journal:
+step 3. Every command and its full output is in the journal:
 [setup-log §24](https://github.com/costinEEST/smartwatch-with-zephyr/blob/main/.claude/skills/hacktor-watch-mentor/references/setup-log.md#24-workshop-day-step-by-step-2026-12-12),
-"Step 2", points 1-11.
+"Step 3", points 1-6.
 
-## TODOs 2.1-2.3
+## Start
 
-- **2.1** (`src/display.c`): backlight off, then the 3V3_2 rail on (GPIO 18), 250 ms to settle.
-- **2.2** (`src/display.c`): backlight on once LVGL has drawn the first frame.
-- **2.3** (`src/main.c`): a label "Hello, Costi!" in the middle of the screen.
+`step.py start 3` copied my step 2 and took the organisers' `main.c` and `display.c`. TODOs 2.1-2.2 are the same code
+as mine; my step 2 bonus (orange 32 px greeting, second label) stays in `step-02/`. New in this step: the CST816 touch
+controller on I2C1 (`app.overlay`), I2C and the input subsystem (`prj.conf`), and the touch driver started after the
+power rail (`display.c`).
 
-Screenshot: `screenshots/step02_hello.png`.
+## TODOs 3.1-3.2
+
+- **3.1** (`touch_cb()` in `src/main.c`): on `LV_EVENT_RELEASED` the dot is hidden; otherwise it moves under the
+  finger (`lv_indev_get_point()`, minus half the dot size) and the console prints `touch x,y`.
+- **3.2** (`create_hello_screen()`): `touch_cb` registered on the screen for `LV_EVENT_PRESSED`, `LV_EVENT_PRESSING`
+  and `LV_EVENT_RELEASED`, the C version of three `addEventListener` calls.
+
+Checked on the watch: edges at x 1 and 239, y 13 and 233; (0, 0) is top left even though the display is mounted
+upside down. The screen is round, so the edges, not the corners, are where the values reach 0 and 239.
 
 ## Bonus
 
-All in `create_hello_screen()` in `src/main.c`; `prj.conf` already had the 24 and 32 px fonts.
+The guide offers two; I did both.
 
-| Change | Code | In CSS terms |
-|---|---|---|
-| Greeting colour | `lv_palette_main(LV_PALETTE_ORANGE)` (`#FF9800`) | `color: orange` |
-| Greeting font | `&lv_font_montserrat_32` | `font: 32px Montserrat` |
-| Greeting position | `lv_obj_align(label, LV_ALIGN_CENTER, 0, -20)` | centred, `translateY(-20px)` |
-| Second label | "Zephyr + LVGL", `lv_color_hex(0x5AC8FA)`, 24 px, 26 px below the centre | a second `appendChild` |
+- **Tap counter:** each finger-down (`LV_EVENT_PRESSED`) adds one to a file-level `static` counter and updates a
+  "Taps: N" label; the console prints `tap N`.
+- **Two-colour dot:** orange (`#FF9800`) on the left half, light blue (`#5AC8FA`) on the right. The middle is
+  measured (`lv_obj_get_width()`), not written as 120.
 
-Screenshot: `screenshots/step02_bonus.png`.
+Screenshot: `screenshots/step03_bonus.png` ("Taps: 5"; no finger on the screen at that moment, so no dot).
 
 ## Accessibility decisions
 
-- **Contrast.** On the black background, WCAG 2 contrast ratios: orange 9.7 : 1, light blue 11.1 : 1. Both pass AAA
-  (7 : 1). White would be 21 : 1; I kept the colours because both are well above the limit.
-- **Colour blindness.** Orange and blue stay distinguishable with red-green colour blindness, and colour carries no
-  meaning on this screen.
-- **Size.** The second label started at 20 px (my first try). On a 1.28-inch 240×240 panel (assumed size) that is
-  about 2.7 mm tall, with strokes about 2 px thick: hard to read at a glance with low vision. I moved it to 24 px
-  (about 3.2 mm) and 2 px lower to keep the gap. The greeting at 32 px is about 4.3 mm.
-- **Weight.** LVGL's built-in Montserrat has no bold, so a bigger size is the only way to thicker strokes without
-  adding a font.
-- **Fit on a round screen.** Both lines stay near the middle, where the circle is widest: 20 px above the centre it
-  is still about 236 px wide; "Hello, Costi!" is about 190 px.
+The same as in step 2 (see `step-02/NOTES.md`):
 
-The numbers come from the colour values and the panel size, not from measuring the real screen; brightness and
-sunlight change how it looks.
+- The counter is 24 px, white on black (contrast 21 : 1), 40 px above the bottom, where the round screen is still
+  wide enough.
+- The dot colours are step 2's pair: 9.7 : 1 and 11.1 : 1 on black (WCAG AAA), and distinguishable with red-green
+  colour blindness.
+- Colour isn't the only cue: the half of the screen is also shown by where the dot is.
 
-## Size
+## Things I learned
 
-Flash: 431520 B after the TODOs, 499248 B with the 32 px font and the 20 px label, 506148 B with the 24 px label.
-A font costs flash only once the code uses it; RAM didn't change (fonts stay in flash).
+- **Opening the USB console restarts the watch** on the Mac, even with DTR and RTS held low. A restart sets the tap
+  counter back to 0, so my first screenshots showed "Taps: 0" although the code worked (a console recording printed
+  `tap 1` to `tap 19`). `tools/screenshot.py ... @sleep 50 @shot FILE` connects first, then waits, so taps made after
+  the restart are in the picture.
+- Flash: 455840 B after the TODOs, 484568 B with the bonus (the 24 px font). RAM grew by 8 bytes.
