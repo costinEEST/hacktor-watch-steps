@@ -1,0 +1,16 @@
+# Personal settings. Copy this file to local.conf and edit the copy.
+# local.conf is ignored by git, so what you write here stays on your laptop.
+# After creating local.conf, build once with: west build -p ...
+
+# Your name, shown on the watch. ASCII only: the fonts have no diacritics.
+CONFIG_HACKTOR_OWNER="Ada"
+
+# Your watch id, from the sticker: lowercase letters and digits, at most 12.
+CONFIG_HACKTOR_WATCH_ID="w01"
+
+# The Wi-Fi network (2.4 GHz). UPB-Guest is open, so the password stays empty.
+CONFIG_HACKTOR_WIFI_SSID="UPB-Guest"
+CONFIG_HACKTOR_WIFI_PSK=""
+
+# The address of the MQTT broker: the instructor's laptop. It is on the projector.
+CONFIG_HACKTOR_MQTT_BROKER="10.41.0.0"

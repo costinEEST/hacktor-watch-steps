@@ -1,0 +1,15 @@
+# Build output
+build/
+build-*/
+
+# Personal settings: Wi-Fi password, watch id. Never commit this file.
+local.conf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.DS_Store

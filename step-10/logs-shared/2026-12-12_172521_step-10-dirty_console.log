@@ -1,0 +1,8 @@
+# command: python ~/zephyrproject/hacktor-workshop/steps/step-10/tools/screenshot.py /dev/cu.usbmodem14201 @sleep 17 @shot ~/zephyrproject/hacktor-workshop/steps/step-10/screenshots/step10_from_laptop.png
+# folder:  ~/Desktop/github/smartwatch-with-zephyr/.claude/skills/hacktor-watch-mentor
+# step:    step-10-dirty
+# started: 2026-12-12 17:25:21
+
+saved ~/zephyrproject/hacktor-workshop/steps/step-10/screenshots/step10_from_laptop.png (480x480)
+
+# ended:   2026-12-12 17:25:47, exit code 0
