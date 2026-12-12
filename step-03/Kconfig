@@ -1,0 +1,21 @@
+mainmenu "Hacktor Watch workshop firmware"
+
+menu "Hacktor workshop"
+
+config HACKTOR_OWNER
+	string "Your name, as shown on the watch (ASCII only)"
+	default "hacker"
+
+config HACKTOR_STEP
+	int "Workshop step this firmware corresponds to"
+	default 3
+
+config HACKTOR_SCREENSHOT
+	bool "Shell command 'shot': dump the screen over the console"
+	help
+	  For documentation screenshots, see tools/screenshot.py. Not needed
+	  on a watch you wear.
+
+endmenu
+
+source "Kconfig.zephyr"

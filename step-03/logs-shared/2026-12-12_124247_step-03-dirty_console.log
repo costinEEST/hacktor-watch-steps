@@ -1,0 +1,279 @@
+# command: python scripts/shell_send.py /dev/cu.usbmodem14201 'device list'
+# folder:  ~/Desktop/github/smartwatch-with-zephyr/.claude/skills/hacktor-watch-mentor
+# step:    step-03-dirty
+# started: 2026-12-12 12:42:47
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403774ee
+SPIWP:0xee
+mode:DOUT, clock div:1
+load:0x3fc90a40,len:0x241c
+load:0x40374000,len:0xca2c
+load:0x50000000,len:0x24
+SHA-256 comparison failed:
+Calculated: b0de8f7690d02cf7fb149f30da7a2f1741f180c616fadc1554043e578bd731c2
+Expected: 0000000050110000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x4037b08c
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 12 2026 12:41:00
+W (soc_init): Unicore bootloader
+I (soc_init): chip revision: v0.2
+I (flash_init): Boot SPI Speed : 80MHz
+I (flash_init): SPI Mode       : DOUT
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=3fc90a40h size=0241ch (  9244)
+I (boot): IRAM	: lma=00002444h vma=40374000h size=0ca2ch ( 51756)
+I (boot): RTC_DATA	: lma=0000ee78h vma=50000000h size=00024h (    36)
+I (boot): IROM	: lma=00010000h vma=42000000h size=45a94h (285332)
+I (boot): DROM	: lma=00060000h vma=3c050000h size=0f4a0h ( 62624)
+I (boot): libc heap size 226 kB.
+I (cache): Instruction cache: size 16KB, 8Ways, cache line size 32Byte
+I (spi_flash): detected chip: gd
+I (spi_flash): flash io: dout
+
+hacktor:~$ *** Booting Zephyr OS build v4.4.0 ***
+hacktor:~$ 
+Hacktor Watch, step 3. Owner: <owner>
+hacktor:~$ hacktor:~$ touch 24,113
+hacktor:~$ touch 24,113
+hacktor:~$ touch 25,113
+hacktor:~$ touch 26,114
+hacktor:~$ touch 27,115
+hacktor:~$ touch 28,116
+hacktor:~$ touch 28,117
+hacktor:~$ touch 28,117
+hacktor:~$ touch 28,118
+hacktor:~$ touch 28,119
+hacktor:~$ touch 28,120
+hacktor:~$ hacktor:~$ touch 28,121
+hacktor:~$ touch 27,122
+hacktor:~$ touch 26,123
+hacktor:~$ touch 25,124
+hacktor:~$ touch 24,125
+hacktor:~$ touch 23,126
+hacktor:~$ touch 22,127
+hacktor:~$ touch 21,129
+hacktor:~$ touch 20,131
+hacktor:~$ touch 20,133
+hacktor:~$ touch 20,135
+hacktor:~$ touch 20,138
+hacktor:~$ hacktor:~$ touch 20,141
+hacktor:~$ touch 21,145
+hacktor:~$ touch 23,149
+hacktor:~$ touch 25,153
+hacktor:~$ touch 27,157
+hacktor:~$ touch 30,160
+hacktor:~$ touch 33,163
+hacktor:~$ touch 36,166
+hacktor:~$ touch 39,169
+hacktor:~$ touch 42,171
+hacktor:~$ touch 45,173
+hacktor:~$ touch 48,175
+hacktor:~$ hacktor:~$ touch 51,177
+hacktor:~$ touch 54,178
+hacktor:~$ touch 57,179
+hacktor:~$ touch 60,180
+hacktor:~$ touch 63,181
+hacktor:~$ touch 67,182
+hacktor:~$ touch 71,183
+hacktor:~$ touch 74,184
+hacktor:~$ touch 78,185
+hacktor:~$ touch 81,186
+hacktor:~$ touch 84,187
+hacktor:~$ touch 87,187
+hacktor:~$ hacktor:~$ touch 91,187
+hacktor:~$ touch 95,187
+hacktor:~$ touch 99,187
+hacktor:~$ touch 103,187
+hacktor:~$ touch 107,187
+hacktor:~$ touch 110,187
+hacktor:~$ touch 113,187
+hacktor:~$ touch 117,187
+hacktor:~$ touch 121,187
+hacktor:~$ touch 126,187
+hacktor:~$ touch 131,187
+hacktor:~$ touch 137,187
+hacktor:~$ touch 143,187
+hacktor:~$ hacktor:~$ touch 149,187
+hacktor:~$ touch 155,187
+hacktor:~$ touch 161,187
+hacktor:~$ touch 167,187
+hacktor:~$ touch 173,187
+hacktor:~$ touch 178,187
+hacktor:~$ touch 183,187
+hacktor:~$ touch 188,187
+hacktor:~$ touch 192,187
+hacktor:~$ touch 196,186
+hacktor:~$ touch 200,185
+hacktor:~$ touch 203,184
+hacktor:~$ hacktor:~$ device list
+devices:
+- clock (READY)
+  DT node labels: clock
+- gpio@60004800 (READY)
+  DT node labels: gpio1
+- gpio@60004000 (READY)
+  DT node labels: gpio0
+- uart@60038000 (READY)
+  DT node labels: usb_serial
+- uart@60000000 (READY)
+  DT node labels: uart0
+- i2c@60027000 (READY)
+  DT node labels: i2c1
+- spi@60024000 (READY)
+  DT node labels: spi2
+- mipi_dbi (READY)
+- gc9a01@0 (READY)
+  DT node labels: lcd
+- cst816@15 (READY)
+  DT node labels: touch_panel
+- buttons (READY)
+- pointer_chosen_zephyr_touch (READY)
+hacktor:~$ touch 206,182
+hacktor:~$ touch 209,180
+hacktor:~$ touch 211,178
+hacktor:~$ touch 213,176
+hacktor:~$ touch 215,173
+hacktor:~$ touch 216,170
+hacktor:~$ touch 217,167
+hacktor:~$ touch 218,164
+hacktor:~$ touch 219,161
+hacktor:~$ touch 220,158
+hacktor:~$ touch 221,156
+hacktor:~$ touch 222,153
+hacktor:~$ touch 222,150
+hacktor:~$ hacktor:~$ touch 222,147
+hacktor:~$ touch 222,145
+hacktor:~$ touch 222,143
+hacktor:~$ touch 222,141
+hacktor:~$ touch 222,139
+hacktor:~$ touch 222,137
+hacktor:~$ touch 222,135
+hacktor:~$ touch 222,133
+hacktor:~$ touch 222,131
+hacktor:~$ touch 221,128
+hacktor:~$ touch 220,126
+hacktor:~$ touch 219,123
+hacktor:~$ hacktor:~$ touch 218,119
+hacktor:~$ touch 217,114
+hacktor:~$ touch 214,108
+hacktor:~$ touch 210,101
+hacktor:~$ touch 205,95
+hacktor:~$ touch 199,89
+hacktor:~$ touch 191,84
+hacktor:~$ touch 183,80
+hacktor:~$ touch 175,77
+hacktor:~$ touch 168,74
+hacktor:~$ hacktor:~$ touch 161,71
+hacktor:~$ touch 154,69
+hacktor:~$ touch 148,67
+hacktor:~$ touch 143,66
+hacktor:~$ touch 139,65
+hacktor:~$ touch 135,64
+hacktor:~$ touch 132,63
+hacktor:~$ touch 129,63
+hacktor:~$ touch 127,63
+hacktor:~$ touch 125,63
+hacktor:~$ touch 123,63
+hacktor:~$ touch 121,63
+hacktor:~$ touch 120,63
+hacktor:~$ hacktor:~$ touch 119,63
+hacktor:~$ touch 118,63
+hacktor:~$ touch 117,63
+hacktor:~$ touch 116,63
+hacktor:~$ touch 115,63
+hacktor:~$ touch 114,63
+hacktor:~$ touch 113,63
+hacktor:~$ touch 111,63
+hacktor:~$ touch 109,63
+hacktor:~$ touch 107,63
+hacktor:~$ touch 105,63
+hacktor:~$ touch 103,63
+hacktor:~$ hacktor:~$ touch 101,63
+hacktor:~$ touch 98,63
+hacktor:~$ touch 95,63
+hacktor:~$ touch 92,63
+hacktor:~$ touch 89,64
+hacktor:~$ touch 87,65
+hacktor:~$ touch 85,66
+hacktor:~$ touch 83,67
+hacktor:~$ touch 81,68
+hacktor:~$ touch 79,70
+hacktor:~$ touch 77,72
+hacktor:~$ touch 75,74
+hacktor:~$ touch 73,76
+hacktor:~$ hacktor:~$ touch 71,78
+hacktor:~$ touch 69,80
+hacktor:~$ touch 67,82
+hacktor:~$ touch 64,84
+hacktor:~$ touch 61,87
+hacktor:~$ touch 58,90
+hacktor:~$ touch 55,94
+hacktor:~$ touch 52,98
+hacktor:~$ touch 49,103
+hacktor:~$ touch 45,108
+hacktor:~$ touch 41,113
+hacktor:~$ touch 38,117
+hacktor:~$ hacktor:~$ touch 35,121
+hacktor:~$ touch 33,125
+hacktor:~$ touch 31,129
+hacktor:~$ touch 29,133
+hacktor:~$ touch 28,137
+hacktor:~$ touch 27,141
+hacktor:~$ touch 26,145
+hacktor:~$ touch 25,149
+hacktor:~$ touch 24,152
+hacktor:~$ touch 24,155
+hacktor:~$ hacktor:~$ touch 24,158
+hacktor:~$ touch 24,161
+hacktor:~$ touch 24,163
+hacktor:~$ touch 24,165
+hacktor:~$ touch 24,167
+hacktor:~$ touch 24,169
+hacktor:~$ touch 24,171
+hacktor:~$ touch 24,173
+hacktor:~$ touch 25,175
+hacktor:~$ touch 26,177
+hacktor:~$ touch 27,179
+hacktor:~$ touch 28,182
+hacktor:~$ hacktor:~$ touch 30,185
+hacktor:~$ touch 32,188
+hacktor:~$ touch 35,191
+hacktor:~$ touch 38,194
+hacktor:~$ touch 42,196
+hacktor:~$ touch 46,198
+hacktor:~$ touch 50,200
+hacktor:~$ touch 54,201
+hacktor:~$ touch 59,203
+hacktor:~$ touch 64,204
+hacktor:~$ hacktor:~$ touch 69,205
+hacktor:~$ touch 74,206
+hacktor:~$ touch 78,207
+hacktor:~$ touch 82,207
+hacktor:~$ touch 86,207
+hacktor:~$ touch 90,207
+hacktor:~$ touch 94,207
+hacktor:~$ touch 98,207
+hacktor:~$ touch 102,207
+hacktor:~$ touch 107,206
+hacktor:~$ touch 112,206
+hacktor:~$ touch 117,205
+hacktor:~$ hacktor:~$ touch 122,205
+hacktor:~$ touch 128,204
+hacktor:~$ touch 134,203
+hacktor:~$ touch 140,203
+hacktor:~$ touch 147,202
+hacktor:~$ touch 153,201
+hacktor:~$ touch 159,200
+hacktor:~$ touch 165,199
+hacktor:~$ touch 171,198
+hacktor:~$ touch 177,197
+hacktor:~$ touch 182,195
+hacktor:~$ touch 187,193
+hacktor:~$ touch 192,190
+hacktor:~$ hacktor:~$ 
+
+# ended:   2026-12-12 12:42:50, exit code 0
