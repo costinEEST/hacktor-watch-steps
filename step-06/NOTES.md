@@ -25,8 +25,9 @@ subsystem (`prj.conf`), `src/battery.c`, a battery icon and percentage on the wa
 
 Screenshot: `screenshots/step06_battery.png`. `app` printed the same 96 %.
 
-**Not seen: the charging bolt.** On USB the charger pin said "not charging", most likely because the battery was full
-(4.16 V). To check: let the battery drop a few percent, plug in, look for the white bolt in the icon.
+**The charging bolt**: at first, on USB, the charger pin said "not charging" because the charger had finished
+(4.16 V). Unplugging and plugging back in started a new cycle: `app` said `battery: 95%, charging` at 4.200 V, and
+`screenshots/step06_charging.png` shows the white bolt in the icon.
 
 ## Bonus
 
@@ -53,6 +54,9 @@ Screenshots: `screenshots/step06_low_on.png` and `step06_low_off.png`, the two h
 
 - **A warning that says "check this" is worth having**: the step 5 merge broke silently; the step 6 one was flagged
   and took two minutes to sort out.
+- **Switch a test override off in the same breath.** I left `battery_test 7` on after the blink screenshots; it
+  lives in RAM, unplugging doesn't restart the watch, so the face kept showing a pretend 7 % until the next console
+  connection restarted it.
 - **Screenshots block the UI thread.** Shots taken at the same spacing all landed on the same half of the blink;
   varying the `@sleep`s between them caught both halves.
 
