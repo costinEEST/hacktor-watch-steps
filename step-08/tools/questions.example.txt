@@ -1,0 +1,21 @@
+# Quiz questions for tools/hub.py. One block per question, blank line between.
+#   Q: the question (shown on the projector only)
+#   A: B: C: D:  two to four options; put * in front of the correct one
+#   T: time limit in seconds (optional, default from --seconds)
+
+Q: Which planet is known as the red planet?
+A: Venus
+*B: Mars
+C: Jupiter
+D: Mercury
+
+Q: How many bits are in a byte?
+A: 4
+*B: 8
+C: 16
+T: 10
+
+Q: True or false: an MQTT broker forwards messages from publishers to subscribers.
+*A: True
+B: False
+T: 10
