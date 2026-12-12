@@ -1,0 +1,62 @@
+# command: python scripts/shell_send.py --boot 5 --wait 1 /dev/cu.usbmodem14201 'i2c read_byte i2c@60027000 0x6a 0x10' 'i2c read_byte i2c@60027000 0x6a 0x12' 'i2c read_byte i2c@60027000 0x6a 0x19' 'i2c read_byte i2c@60027000 0x6a 0x1e' 'i2c read i2c@60027000 0x6a 0x28 6' 'i2c read i2c@60027000 0x6a 0x4b 2' app
+# folder:  ~/Desktop/github/smartwatch-with-zephyr/.claude/skills/hacktor-watch-mentor
+# step:    step-07-dirty
+# started: 2026-12-12 15:14:04
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4203148e
+SPIWP:0xee
+mode:DOUT, clock div:1
+load:0x3fc90a40,len:0x2474
+load:0x40374000,len:0xca2c
+load:0x50000000,len:0x24
+SHA-256 comparison failed:
+Calculated: f35a7da787aa02ab7d38180184c48626259529081028cc98e704fb718fab9e51
+Expected: 00000000f0100000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x4037b08c
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 12 2026 14:53:00
+W (soc_init): Unicore bootloader
+I (soc_init): chip revision: v0.2
+I (flash_init): Boot SPI Speed : 80MHz
+I (flash_init): SPI Mode       : DOUT
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=3fc90a40h size=02474h (  9332)
+I (boot): IRAM	: lma=0000249ch vma=40374000h size=0ca2ch ( 51756)
+I (boot): RTC_DATA	: lma=0000eed0h vma=50000000h size=00024h (    36)
+I (boot): IROM	: lma=00010000h vma=42000000h size=470a0h (290976)
+I (boot): DROM	: lma=00060000h vma=3c050000h size=11888h ( 71816)
+I (boot): libc heap size 217 kB.
+I (cache): Instruction cache: size 16KB, 8Ways, cache line size 32Byte
+I (spi_flash): detected chip: gd
+I (spi_flash): flash io: dout
+
+hacktor:~$ *** Booting Zephyr OS build v4.4.0 ***
+hacktor:~$ 
+Hacktor Watch, step 7. Owner: <owner>
+hacktor:~$ hacktor:~$ imu: LSM6DSL ready (WHO_AM_I 0x6a)
+hacktor:~$ hacktor:~$ i2c read_byte i2c@60027000 0x6a 0x10
+Output: 0x40
+hacktor:~$ i2c read_byte i2c@60027000 0x6a 0x12
+Output: 0x44
+hacktor:~$ i2c read_byte i2c@60027000 0x6a 0x19
+Output: 0x14
+hacktor:~$ i2c read_byte i2c@60027000 0x6a 0x1e
+Output: 0x5
+hacktor:~$ i2c read i2c@60027000 0x6a 0x28 6
+00000000: 50 00 51 ff ca c0                                |P.Q...           |
+hacktor:~$ i2c read i2c@60027000 0x6a 0x4b 2
+00000000: 00 00                                            |..               |
+hacktor:~$ app
+owner:   <owner> (step 7)
+clock:   2026-12-12 15:10:52 (from the build time)
+display: on
+battery: 98%
+steps:   0 (about 0.000 km)
+voltage: 4.187 V
+hacktor:~$ 
+
+# ended:   2026-12-12 15:14:17, exit code 0

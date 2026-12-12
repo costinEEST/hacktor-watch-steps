@@ -1,0 +1,6 @@
+# Personal settings. Copy this file to local.conf and edit the copy.
+# local.conf is ignored by git, so what you write here stays on your laptop.
+# After creating local.conf, build once with: west build -p ...
+
+# Your name, shown on the watch. ASCII only: the fonts have no diacritics.
+CONFIG_HACKTOR_OWNER="Ada"
