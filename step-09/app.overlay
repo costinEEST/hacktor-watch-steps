@@ -1,0 +1,182 @@
+/*
+ * Hacktor Watch 2.0 hardware, described on top of the ESP32-S3 DevKitC board.
+ *
+ *   display   GC9A01 240x240, SPI2: SCK 12, MOSI 11, CS 4, DC 5, RST 3
+ *   backlight GPIO 7
+ *   3V3_2     GPIO 18 switches the rail that feeds display, touch and haptics
+ *   I2C1      SDA 8, SCL 9: touch 0x15, fuel gauge 0x36, haptics 0x5a, IMU 0x6a
+ *   touch     INT 1, RST 2
+ *   IMU       INT1 17, INT2 14
+ *   charger   status on GPIO 21 (low while charging)
+ *   BOOT      GPIO 0 (already defined by the board as button0)
+ */
+
+#include <zephyr/dt-bindings/display/panel.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <zephyr/dt-bindings/pinctrl/esp-pinctrl-common.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-gpio-sigmap.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ {
+	chosen {
+		/* The console and the shell use the USB-C port, not a UART pin. */
+		zephyr,console = &usb_serial;
+		zephyr,shell-uart = &usb_serial;
+		zephyr,display = &lcd;
+		/* LVGL turns the chosen touch device into a pointer and rotates
+		 * its coordinates to match the display orientation. */
+		zephyr,touch = &touch_panel;
+	};
+
+	mipi_dbi {
+		compatible = "zephyr,mipi-dbi-spi";
+		spi-dev = <&spi2>;
+		dc-gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;
+		write-only;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		lcd: gc9a01@0 {
+			compatible = "galaxycore,gc9x01x";
+			reg = <0>;
+			status = "okay";
+			/* No power at boot: the app starts the driver later. */
+			zephyr,deferred-init;
+			/* The panel is mounted upside down in the case. */
+			orientation = "180";
+			mipi-max-frequency = <20000000>;
+			mipi-mode = "MIPI_DBI_MODE_SPI_4WIRE";
+			pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;
+			width = <240>;
+			height = <240>;
+			display-inversion;
+		};
+	};
+
+	watch_gpios {
+		compatible = "gpio-leds";
+
+		lcd_backlight: lcd_backlight {
+			gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
+			label = "LCD backlight";
+		};
+
+		periph_power: periph_power {
+			gpios = <&gpio0 18 GPIO_ACTIVE_HIGH>;
+			label = "3V3_2: display, touch, haptics";
+		};
+	};
+
+	charger_inputs {
+		compatible = "gpio-keys";
+
+		charger_status: charger_status {
+			gpios = <&gpio0 21 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "Charge status";
+			zephyr,code = <INPUT_KEY_F24>;
+		};
+	};
+};
+
+&usb_serial {
+	status = "okay";
+};
+
+&pinctrl {
+	/* GPIO 12/11/13 are the native (IO_MUX) pins of SPI2. */
+	spim2_lcd_default: spim2_lcd_default {
+		group1 {
+			pinmux = <SPIM2_MISO_GPIO13>, <SPIM2_SCLK_GPIO12>;
+		};
+
+		group2 {
+			pinmux = <SPIM2_MOSI_GPIO11>;
+			output-low;
+		};
+	};
+
+	i2c1_watch_default: i2c1_watch_default {
+		group1 {
+			pinmux = <I2C1_SDA_GPIO8>, <I2C1_SCL_GPIO9>;
+			bias-pull-up;
+			drive-open-drain;
+			output-high;
+		};
+	};
+};
+
+&spi2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+	pinctrl-0 = <&spim2_lcd_default>;
+	pinctrl-names = "default";
+	clock-frequency = <20000000>;
+	cs-gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
+};
+
+&spi3 {
+	status = "disabled";
+};
+
+&i2c1 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+	pinctrl-0 = <&i2c1_watch_default>;
+	pinctrl-names = "default";
+
+	touch_panel: cst816@15 {
+		compatible = "hynitron,cst8xx";
+		reg = <0x15>;
+		status = "okay";
+		zephyr,deferred-init;
+		irq-gpios = <&gpio0 1 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		rst-gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
+	};
+
+	fuel_gauge: max17048@36 {
+		compatible = "maxim,max17048";
+		reg = <0x36>;
+		status = "okay";
+		zephyr,deferred-init;
+	};
+
+	/* Accelerometer + gyroscope. The app talks to its registers directly,
+	 * so the Zephyr sensor driver stays out of the build. */
+	imu: lsm6dsl@6a {
+		compatible = "st,lsm6dsl";
+		reg = <0x6a>;
+		status = "okay";
+	};
+
+	/* TODO 9.1 (done): the vibration motor's driver chip. The properties
+	 * come from zephyr/dts/bindings/haptics/ti,drv2605.yaml. */
+	haptic: drv2605@5a {
+		compatible = "ti,drv2605";
+		reg = <0x5a>;
+		zephyr,deferred-init; /* on the switched 3V3_2 rail, like the display */
+		actuator-mode = "ERM"; /* a spinning eccentric mass */
+		feedback-brake-factor = "4X";
+		loop-gain = "MEDIUM";
+		vib-rated-mv = <1384>;     /* the motor's rated voltage */
+		vib-overdrive-mv = <3009>; /* the most it may be driven with */
+	};
+};
+
+/* The IMU interrupt lines become input events, like extra buttons. */
+&{/buttons} {
+	imu_wake1 {
+		gpios = <&gpio0 17 GPIO_ACTIVE_HIGH>;
+		label = "IMU INT1";
+		zephyr,code = <INPUT_KEY_WAKEUP>;
+	};
+
+	imu_wake2 {
+		gpios = <&gpio0 14 GPIO_ACTIVE_HIGH>;
+		label = "IMU INT2";
+		zephyr,code = <INPUT_KEY_WAKEUP>;
+	};
+};

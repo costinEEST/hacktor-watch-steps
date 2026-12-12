@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacktor Watch workshop</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161c26; --line: #2a3342; --text: #eef2f7; --dim: #8b97a8;
+    --a: #d7263d; --b: #1b6ce0; --c: #f2a900; --d: #2ba84a; --ok: #2ba84a; --off: #55606f;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 400 2vmin/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 1.6vmin 3vmin; border-bottom: 1px solid var(--line);
+  }
+  header h1 { font-size: 2.6vmin; font-weight: 600; margin: 0; letter-spacing: .02em; }
+  header .meta { color: var(--dim); font-variant-numeric: tabular-nums; }
+  header .meta b { color: var(--text); font-weight: 600; }
+  main { flex: 1; min-height: 0; padding: 3vmin; display: none; }
+  main.on { display: flex; flex-direction: column; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  /* Lobby: one tile per watch */
+  #tiles {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(22vmin, 1fr));
+    gap: 1.6vmin; align-content: start; overflow: auto;
+  }
+  .tile {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 1.2vmin;
+    padding: 1.6vmin 1.8vmin; border-left: .8vmin solid var(--off);
+  }
+  .tile.online { border-left-color: var(--ok); }
+  .tile.offline { opacity: .45; }
+  .tile .id { font-size: 3vmin; font-weight: 600; }
+  .tile .row { display: flex; justify-content: space-between; color: var(--dim); }
+  .tile .row b { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+  #empty { color: var(--dim); font-size: 3vmin; margin: auto; text-align: center; }
+
+  /* Question and reveal */
+  #qhead { display: flex; justify-content: space-between; color: var(--dim); font-size: 2.4vmin; }
+  #qtext { font-size: 5.2vmin; font-weight: 600; line-height: 1.2; margin: 1.5vmin 0 2.5vmin; }
+  #bar { height: 1.4vmin; background: var(--panel); border-radius: 1vmin; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 100%; background: var(--text); }
+  #stage { flex: 1; min-height: 0; display: flex; gap: 3vmin; margin-top: 2.5vmin; }
+  #options { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1.2vmin; }
+  .opt {
+    border-radius: 1.4vmin; padding: 2vmin 2.6vmin; display: flex; align-items: center;
+    gap: 2.2vmin; font-size: 3.6vmin; font-weight: 600; color: #fff; position: relative;
+  }
+  .opt .letter { font-size: 6vmin; opacity: .85; min-width: 6vmin; }
+  .opt .count { margin-left: auto; font-size: 5vmin; font-variant-numeric: tabular-nums; }
+  .opt.wrong { opacity: .28; }
+  .opt.right { outline: .7vmin solid #fff; }
+  .o0 { background: var(--a); } .o1 { background: var(--b); }
+  .o2 { background: var(--c); } .o3 { background: var(--d); }
+  #side { width: 34vmin; display: none; flex-direction: column; gap: 1vmin; }
+  #side.on { display: flex; }
+  #side h2, #final h2 { font-size: 2.2vmin; color: var(--dim); font-weight: 500; margin: 1vmin 0 .4vmin;
+    text-transform: uppercase; letter-spacing: .08em; }
+  .line { display: flex; justify-content: space-between; font-size: 2.8vmin; padding: .5vmin 0;
+    border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .line span:first-child { color: var(--dim); margin-right: 1.4vmin; min-width: 3vmin; }
+  .line span:nth-child(2) { flex: 1; }
+
+  /* End */
+  #end { align-items: center; }
+  #winner { font-size: 12vmin; font-weight: 700; margin: 2vmin 0 0; }
+  #winnerLabel { color: var(--dim); font-size: 3vmin; text-transform: uppercase; letter-spacing: .12em; }
+  #final { width: min(90vw, 80vmin); margin-top: 3vmin; overflow: auto; }
+  #lost { position: fixed; bottom: 2vmin; right: 3vmin; color: var(--c); display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hacktor Watch workshop</h1>
+  <div class="meta"><b id="online">0</b> online &middot; broker <span id="broker" class="mono"></span>
+    &middot; <b id="clock" class="mono"></b></div>
+</header>
+
+<main id="lobby">
+  <div id="tiles"></div>
+  <div id="empty">No watches yet.<br>A watch appears here when it connects to the broker.</div>
+</main>
+
+<main id="quiz">
+  <div id="qhead"><span id="qnum"></span><span id="qanswers"></span></div>
+  <div id="qtext"></div>
+  <div id="bar"><i id="barfill"></i></div>
+  <div id="stage">
+    <div id="options"></div>
+    <div id="side">
+      <h2>Fastest correct</h2><div id="fastest"></div>
+      <h2>Scores</h2><div id="scores"></div>
+    </div>
+  </div>
+</main>
+
+<main id="end">
+  <div id="winnerLabel">Winner</div>
+  <div id="winner" class="mono"></div>
+  <div id="final"><h2>Final scores</h2><div id="finalScores"></div></div>
+</main>
+
+<div id="lost">hub not responding</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LETTERS = "ABCD";
+
+// Everything shown comes from the network or a file: always textContent, never innerHTML.
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function line(first, second, third) {
+  const row = el("div", "line");
+  row.append(el("span", "", first), el("span", "mono", second), el("span", "", third));
+  return row;
+}
+
+function show(id) {
+  for (const main of document.querySelectorAll("main")) main.classList.toggle("on", main.id === id);
+}
+
+function renderLobby(state) {
+  const tiles = $("tiles");
+  tiles.replaceChildren();
+  for (const w of state.watches) {
+    const tile = el("div", "tile " + (w.online ? "online" : "offline"));
+    tile.append(el("div", "id mono", w.id));
+    const rows = [["step", w.step], ["battery", w.battery + "%"], ["steps", w.steps]];
+    for (const [name, value] of rows) {
+      const row = el("div", "row");
+      row.append(el("span", "", name), el("b", "", w.online ? value : "-"));
+      tile.append(row);
+    }
+    tiles.append(tile);
+  }
+  $("empty").style.display = state.watches.length ? "none" : "block";
+}
+
+function scoreLines(state, limit) {
+  return state.watches
+    .filter((w) => w.score > 0)
+    .sort((x, y) => y.score - x.score || x.id.localeCompare(y.id))
+    .slice(0, limit)
+    .map((w) => line(w.rank + ".", w.id, w.score));
+}
+
+function renderQuiz(state) {
+  const q = state.question;
+  const reveal = state.phase === "reveal" ? state.reveal : null;
+  $("qnum").textContent = q.practice ? "Practice" : "Question " + q.number + " of " + q.total;
+  $("qanswers").textContent = q.answered + " of " + q.online + " answered";
+  $("qtext").textContent = q.text;
+  $("barfill").style.width = (reveal ? 0 : 100 * q.left_ms / q.limit_ms) + "%";
+
+  const options = $("options");
+  options.replaceChildren();
+  q.options.forEach((text, i) => {
+    const box = el("div", "opt o" + i);
+    if (reveal) box.classList.add(i === reveal.correct ? "right" : "wrong");
+    box.append(el("span", "letter", LETTERS[i]), el("span", "", text));
+    if (reveal) box.append(el("span", "count", reveal.counts[i]));
+    options.append(box);
+  });
+
+  $("side").classList.toggle("on", !!reveal);
+  if (reveal) {
+    $("fastest").replaceChildren(...reveal.fastest.map(
+      (f, i) => line((i + 1) + ".", f.id, (f.ms / 1000).toFixed(2) + " s")));
+    $("scores").replaceChildren(...scoreLines(state, 6));
+  }
+}
+
+function renderEnd(state) {
+  $("winner").textContent = state.winner || "nobody";
+  $("finalScores").replaceChildren(...scoreLines(state, 12));
+}
+
+async function tick() {
+  try {
+    const response = await fetch("/state", {cache: "no-store"});
+    const state = await response.json();
+    $("lost").style.display = "none";
+    $("online").textContent = state.watches.filter((w) => w.online).length;
+    $("broker").textContent = state.broker;
+    $("clock").textContent = state.clock;
+    if (state.phase === "end") { renderEnd(state); show("end"); }
+    else if (state.question) { renderQuiz(state); show("quiz"); }
+    else { renderLobby(state); show("lobby"); }
+  } catch (error) {
+    $("lost").style.display = "block";
+  }
+  setTimeout(tick, 300);
+}
+tick();
+</script>
+</body>
+</html>

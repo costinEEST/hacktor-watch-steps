@@ -1,0 +1,49 @@
+# command: python scripts/shell_send.py --boot 6 --wait 3 /dev/cu.usbmodem14201 chime 'chime next' 'chime x'
+# folder:  ~/Desktop/github/smartwatch-with-zephyr/.claude/skills/hacktor-watch-mentor
+# step:    step-09-dirty
+# started: 2026-12-12 16:51:51
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x403774ee
+SPIWP:0xee
+mode:DOUT, clock div:1
+load:0x3fc90b70,len:0x24e0
+load:0x40374000,len:0xcb58
+load:0x50000000,len:0x24
+SHA-256 comparison failed:
+Calculated: 1a5476426571b2603d1170472ca4cada7a80c50a6acc905ae293e0dfc8b8a8df
+Expected: 00000000600f0000000000000000000000000000000000000000000000000000
+Attempting to boot anyway...
+entry 0x4037b1b8
+I (soc_init): ESP Simple boot
+I (soc_init): compile time Dec 12 2026 16:39:52
+W (soc_init): Unicore bootloader
+I (soc_init): chip revision: v0.2
+I (flash_init): Boot SPI Speed : 80MHz
+I (flash_init): SPI Mode       : DOUT
+I (flash_init): SPI Flash Size : 8MB
+I (boot): DRAM	: lma=00000020h vma=3fc90b70h size=024e0h (  9440)
+I (boot): IRAM	: lma=00002508h vma=40374000h size=0cb58h ( 52056)
+I (boot): RTC_DATA	: lma=0000f068h vma=50000000h size=00024h (    36)
+I (boot): IROM	: lma=00010000h vma=42000000h size=47d4ch (294220)
+I (boot): DROM	: lma=00060000h vma=3c050000h size=11bfch ( 72700)
+I (boot): libc heap size 216 kB.
+I (cache): Instruction cache: size 16KB, 8Ways, cache line size 32Byte
+I (spi_flash): detected chip: gd
+I (spi_flash): flash io: dout
+
+hacktor:~$ *** Booting Zephyr OS build v4.4.0 ***
+hacktor:~$ 
+Hacktor Watch, step 9. Owner: <owner>
+hacktor:~$ hacktor:~$ imu: LSM6DSL ready (WHO_AM_I 0x6a)
+hacktor:~$ hacktor:~$ chime
+chime
+hacktor:~$ chime next
+now 16:51:48, next chime check in 491 s
+hacktor:~$ chime x
+usage: chime [next]
+hacktor:~$ 
+
+# ended:   2026-12-12 16:52:06, exit code 0

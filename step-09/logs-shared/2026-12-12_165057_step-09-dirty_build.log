@@ -1,0 +1,60 @@
+# command: west build -b esp32s3_devkitc/esp32s3/procpu -d ~/zephyrproject/build-step-09 ~/zephyrproject/hacktor-workshop/steps/step-09 -DCONFIG_HACKTOR_SCREENSHOT=y
+# folder:  ~/zephyrproject
+# step:    step-09-dirty
+# started: 2026-12-12 16:50:57
+
+-- west build: generating a build system
+Loading Zephyr default modules (Zephyr base (cached)).
+-- Application: ~/zephyrproject/hacktor-workshop/steps/step-09
+-- CMake version: 4.4.4
+-- Cache files will be written to: ~/Library/Caches/zephyr
+-- Zephyr version: 4.4.0 (~/zephyrproject/zephyr)
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Board: esp32s3_devkitc, qualifiers: esp32s3/procpu
+-- Found toolchain: cross-compile (~/zephyr-toolchains/xtensa-espressif_esp32s3_zephyr-elf/bin/xtensa-espressif_esp32s3_zephyr-elf-)
+-- Found BOARD.dts: ~/zephyrproject/zephyr/boards/espressif/esp32s3_devkitc/esp32s3_devkitc_procpu.dts
+-- Found devicetree overlay: ~/zephyrproject/hacktor-workshop/steps/step-09/app.overlay
+-- Generated zephyr.dts: ~/zephyrproject/build-step-09/zephyr/zephyr.dts
+-- Generated pickled edt: ~/zephyrproject/build-step-09/zephyr/edt.pickle
+-- Generated devicetree_generated.h: ~/zephyrproject/build-step-09/zephyr/include/generated/zephyr/devicetree_generated.h
+Parsing ~/zephyrproject/hacktor-workshop/steps/step-09/Kconfig
+Loaded configuration '~/zephyrproject/build-step-09/zephyr/.config'
+No change to configuration in '~/zephyrproject/build-step-09/zephyr/.config'
+No change to Kconfig header in '~/zephyrproject/build-step-09/zephyr/include/generated/zephyr/autoconf.h'
+-- Espressif HAL path: ~/zephyrproject/modules/hal/espressif
+-- Image partition address: 0x0
+-- Using ccache: /usr/local/bin/ccache
+-- Found gen_kobject_list: ~/zephyrproject/zephyr/scripts/build/gen_kobject_list.py
+-- Configuring done (19.5s)
+-- Generating done (1.1s)
+-- Build files have been written to: ~/zephyrproject/build-step-09
+-- west build: building application
+[1/222] cd ~/zephyrproject/build-step-09 && /usr/local/bin/cmake -E touch_nocreate ~/zephyrproject/hacktor-workshop/steps/step-09/src/clock.c
+[2/222] Generating misc/generated/syscalls.json, misc/generated/struct_tags.json
+[3/11] Generating linker_zephyr_pre0.cmd
+[4/11] Building C object CMakeFiles/app.dir/src/chime.c.obj
+[5/11] Building C object CMakeFiles/app.dir/src/main.c.obj
+[6/11] Linking C static library app/libapp.a
+[7/11] Linking C executable zephyr/zephyr_pre0.elf; Logical command for additional byproducts on target: zephyr_pre0
+[8/11] Generating linker.cmd
+[9/11] Generating isr_tables.c, isr_tables_vt.ld, isr_tables_swi.ld
+[10/11] Building C object zephyr/CMakeFiles/zephyr_final.dir/isr_tables.c.obj
+[11/11] Linking C executable zephyr/zephyr.elf
+Memory region         Used Size  Region Size  %age Used
+           FLASH:      465916 B    8388352 B      5.55%
+     iram0_0_seg:       52072 B     415492 B     12.53%
+     dram0_0_seg:      177360 B     399108 B     44.44%
+     irom0_0_seg:      294218 B        32 MB      0.88%
+     drom0_0_seg:      400380 B        32 MB      1.19%
+    rtc_iram_seg:          0 GB         8 KB      0.00%
+    rtc_slow_seg:          36 B         8 KB      0.44%
+        IDT_LIST:          0 GB         8 KB      0.00%
+Generating files from ~/zephyrproject/build-step-09/zephyr/zephyr.elf for board: esp32s3_devkitc/esp32s3/procpu
+esptool v5.7.0
+Creating ESP32-S3 image...
+Image has only RAM segments visible. ROM segments are hidden and SHA256 digest is not appended.
+NOTE: Inserting 4 bytes padding between device_area and _static_thread_data_area
+Merged 31 ELF sections.
+Successfully created ESP32-S3 image.
+
+# ended:   2026-12-12 16:51:29, exit code 0
